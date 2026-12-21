@@ -5,8 +5,11 @@ A fresh start: it is being redesigned from what the current WordPress site offer
 [`maranatha-api`](https://github.com/Maranatha-TM/maranatha-api).
 
 - **Stack:** React 19 · Vite · TypeScript · Tailwind CSS 4 · react-router 7 · bun · oxlint
-- **Hosting (planned):** the Adventist conference's Plesk server, as Speranța's site is
-  ([speranta-web/deploy/plesk](https://github.com/speranta-tm/speranta-web/tree/main/deploy/plesk)).
+- **Hosting:** the conference's Plesk server, in the church's subscription. Merge to `main` →
+  staging (https://stage.maranathatm.ro, stage API); a GitHub Release `vX.Y.Z` → production
+  (https://maranathatm.ro, prod API; see [deploy/plesk/README.md](deploy/plesk/README.md) before
+  the first one). Each PR from this repo gets a preview on Cloudflare Pages (stage API), linked in a
+  PR comment.
 
 ## Running it
 
