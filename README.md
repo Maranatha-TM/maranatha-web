@@ -1,7 +1,8 @@
 # maranatha-web
 
 The website of **Biserica Adventistă de Ziua a Șaptea Maranatha Timișoara** (maranathatm.ro).
-A fresh start: it is being redesigned from what the current WordPress site offers. The API is
+A fresh start: it is being redesigned from what the current WordPress site offers (its pages, theme and
+content are in the private [`maranatha-legacy`](https://github.com/Maranatha-TM/maranatha-legacy)). The API is
 [`maranatha-api`](https://github.com/Maranatha-TM/maranatha-api).
 
 - **Stack:** React 19 · Vite · TypeScript · Tailwind CSS 4 · react-router 7 · bun · oxlint
