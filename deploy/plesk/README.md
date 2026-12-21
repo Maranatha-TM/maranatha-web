@@ -32,9 +32,9 @@ it to `~/maranatha-web/bin/ssh-deploy` on the server.
 
 ## `.htaccess`
 
-**PHP support is off** for `maranathatm.ro` and `stage.` (Plesk → PHP Settings). With it on,
-nginx answers every `*.php` path itself, so the old `/index.php/...` links would get nginx's 404
-before these rules run.
+**PHP support is off** for `stage.` (Plesk → PHP Settings), and goes off for `maranathatm.ro` at the
+switch: with it on, nginx answers every `*.php` path itself, so old `/index.php/...` links would get
+nginx's 404 before these rules run.
 
 
 - Any path that isn't a file gets `index.html`: the app routes it.
