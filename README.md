@@ -26,3 +26,31 @@ with `MARANATHA_API_PROXY=https://… bun run dev`.
 bun run lint       # oxlint
 bun run build      # tsc + vite build
 ```
+
+## Calling the API
+
+Everything goes through `src/lib/api/client.ts`. Its paths, parameters and responses are typed from
+maranatha-api's contract (its committed `openapi/v1.json`), so calling an endpoint that doesn't exist,
+or reading a field the API doesn't send, fails the build:
+
+```ts
+import { api, unwrap, type Schema } from '../lib/api/client'
+
+const info = unwrap(await api.GET('/'))                  // typed as Schema<'ServiceInfo'>
+const item = unwrap(await api.GET('/announcements/{slug}', { params: { path: { slug } } }))
+```
+
+`unwrap` returns the data or throws an `ApiError` (status, the API's problem title, and per-field
+messages from a validation problem). Never hand-write a type the API already describes: use
+`Schema<'Name'>`.
+
+When the API changes:
+
+```bash
+bun run api:types                                        # take the contract on maranatha-api's main
+bun run api:types --from ../maranatha-api/openapi/v1.json  # or a local API branch, before it merges
+```
+
+It rewrites `src/lib/api/openapi.json` and `src/lib/api/schema.d.ts`; commit both. CI
+(`bun run api:check`) fails when the types don't match the committed contract, and warns when the
+API's main has a newer contract than this branch.
